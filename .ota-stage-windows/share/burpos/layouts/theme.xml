@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Tema global do BurpOS. Use $nome em qualquer cor dos layouts; "$nome:128" muda o alpha. -->
+<theme name="BurpOS PS5 Dark">
+    <colors>
+        <color name="bg_top"      value="#0B1A33"/>
+        <color name="bg_bottom"   value="#03060E"/>
+        <color name="bg_media_top"    value="#1A0F2E"/>
+        <color name="bg_media_bottom" value="#05030B"/>
+        <color name="card"        value="#18233A"/>
+        <color name="card_alt"    value="#22304C"/>
+        <color name="card_hi"     value="#2C4068"/>
+        <color name="glass"       value="#FFFFFF1A"/>
+        <color name="glass_hi"    value="#FFFFFF38"/>
+        <color name="text"        value="#F5F8FF"/>
+        <color name="muted"       value="#9FB0CF"/>
+        <color name="ink"         value="#19222F"/>
+        <color name="accent"      value="#2E8BFF"/>
+        <color name="accent_dark"  value="#0070D1"/>
+        <color name="accent_media_dark" value="#7A4FD8"/>
+        <color name="accent_media" value="#B48CFF"/>
+        <color name="focus"       value="#F6F9FF"/>
+        <color name="danger"      value="#FF6B78"/>
+        <color name="ok"          value="#5ADC8C"/>
+        <color name="scrim"       value="#000000B4"/>
+    </colors>
+    <numbers>
+        <number name="radius_card" value="14"/>
+        <number name="size_title"  value="40"/>
+        <number name="size_body"   value="22"/>
+    </numbers>
+</theme>

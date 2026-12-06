@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface name="BurpOS Games" version="2.1">
+  <include src="components.xml"/>
+  <screen id="games" background="$bg_top" gradient_to="$bg_bottom">
+    <text text="GAMES" x="82" y="42" width="700" height="58" size="42" bold="true" color="$text"/>
+    <text text="Your collection" x="84" y="101" size="19" color="$muted"/>
+    <navigation id="games_tabs" tabs="true" x="82" y="150" width="1270" height="52" spacing="12">
+      <use template="tab_button" id="g_all" text="{t.tab_all}" on_select="tab:games"/>
+      <use template="tab_button" id="g_recent" text="{t.tab_recent}" on_select="tab:recent"/>
+      <use template="tab_button" id="g_favorites" text="{t.tab_favorites}" on_select="tab:favorites"/>
+    </navigation>
+    <grid id="games_grid" bind="library.items" x="82" y="230" width="1270" height="570" columns="5" item_width="232" item_height="250" spacing="20" action="{cmd}" focus_scale="1.035">
+      <use template="card"/>
+    </grid>
+    <text text="{t.empty}" show_if="library.empty" anchor="center" width="100%" height="50" align="center" size="28" color="$muted"/>
+  </screen>
+</interface>

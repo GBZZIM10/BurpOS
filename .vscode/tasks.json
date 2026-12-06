@@ -1,0 +1,27 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "BurpOS: configurar",
+      "type": "shell",
+      "command": "cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+      "problemMatcher": []
+    },
+    {
+      "label": "BurpOS: compilar",
+      "type": "shell",
+      "command": "cmake --build build",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": ["$gcc"],
+      "dependsOn": "BurpOS: configurar"
+    },
+    {
+      "label": "BurpOS: executar",
+      "type": "shell",
+      "command": "./build/burpos_shell.exe",
+      "options": { "cwd": "${workspaceFolder}" },
+      "dependsOn": "BurpOS: compilar",
+      "problemMatcher": []
+    }
+  ]
+}

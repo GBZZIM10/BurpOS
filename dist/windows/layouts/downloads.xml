@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface name="BurpOS Downloads" version="1.0">
+ <include src="components.xml"/>
+ <screen id="downloads" background="$bg_top" gradient_to="$bg_bottom">
+  <text text="DOWNLOADS" x="82" y="42" width="700" height="58" size="42" bold="true" color="$text"/>
+  <text text="Active transfers, queued installs and updates" x="84" y="104" size="19" color="$muted"/>
+  <list id="downloads_list" bind="library.items" x="82" y="170" width="1270" height="610" spacing="14" action="{cmd}">
+   <use template="download_row"/>
+  </list>
+  <text text="{t.empty}" show_if="library.empty" anchor="center" width="100%" height="50" align="center" size="28" color="$muted"/>
+ </screen>
+</interface>

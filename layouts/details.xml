@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface name="BurpOS Details" version="2.0">
+  <include src="components.xml"/>
+  <screen id="details" background="$bg_top" gradient_to="$bg_bottom">
+
+    <image src="{d.art}" width="100%" height="100%" dim="0.5"/>
+    <panel width="100%" height="100%" background="#00000000" gradient_to="$scrim"/>
+
+    <image src="{d.cover}" x="82" y="120" width="260" height="260" radius="22" background="$card_alt"/>
+
+    <text text="{d.title}" x="380" y="120" width="940" height="76" size="60" bold="true" fit="true" color="$text" text_shadow="true"/>
+    <text text="{d.desc}" x="380" y="206" width="860" height="34" size="24" fit="true" color="$text"/>
+
+    <panel x="380" y="270" width="860" height="170" radius="22" background="$glass" blur="1">
+      <text text="{t.lbl_version}"  x="28"  y="22"  width="200" height="26" size="18" color="$muted"/>
+      <text text="{d.version}"      x="28"  y="50"  width="240" height="32" size="24" bold="true" fit="true" color="$text"/>
+      <text text="{t.lbl_category}" x="300" y="22"  width="200" height="26" size="18" color="$muted"/>
+      <text text="{d.category}"     x="300" y="50"  width="240" height="32" size="24" bold="true" fit="true" color="$text"/>
+      <text text="{t.lbl_status}"   x="570" y="22"  width="260" height="26" size="18" color="$muted"/>
+      <text text="{d.status}"       x="570" y="50"  width="270" height="32" size="24" bold="true" fit="true" color="$accent"/>
+      <text text="{t.lbl_last}"     x="28"  y="100" width="240" height="26" size="18" color="$muted"/>
+      <text text="{d.last}"         x="28"  y="128" width="240" height="32" size="24" bold="true" fit="true" color="$text"/>
+      <text text="{t.lbl_playtime}" x="300" y="100" width="240" height="26" size="18" color="$muted"/>
+      <text text="{d.playtime}"     x="300" y="128" width="240" height="32" size="24" bold="true" fit="true" color="$text"/>
+    </panel>
+
+    <navigation id="details_actions" x="380" y="480" width="1000" height="60" spacing="16">
+      <use template="action_button" id="a_play" text="{t.play}"     action="play"/>
+      <use template="action_button" id="a_fav"  text="{d.fav_label}" action="togglefav" width="260"/>
+      <use template="action_button" id="a_del"  text="{t.uninstall}" action="uninstall" show_if="d.can_uninstall"/>
+      <use template="action_button" id="a_back" text="{t.back}"     action="back"/>
+    </navigation>
+
+
+    <!-- Janela modal de confirmacao -->
+    <panel show_if="d.confirm" width="100%" height="100%" background="$scrim">
+      <panel anchor="center" width="560" height="240" radius="26" background="$card" border="1.4" border_color="$text:90">
+        <text text="{t.confirm_uninstall}" y="46" anchor="top-center" width="500" height="40" align="center" size="27" bold="true" fit="true" color="$text"/>
+        <navigation id="confirm_nav" trap="true" anchor="bottom-center" y="-36" width="400" height="56" spacing="24" align="center">
+          <use template="action_button" id="c_no"  text="{t.no}"  action="confirm_no"  width="170"/>
+          <use template="action_button" id="c_yes" text="{t.yes}" action="confirm_yes" width="170"/>
+        </navigation>
+      </panel>
+    </panel>
+  </screen>
+</interface>

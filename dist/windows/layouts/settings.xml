@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface name="BurpOS Settings" version="2.0">
+  <include src="components.xml"/>
+  <screen id="settings" background="$bg_top" gradient_to="$bg_bottom">
+
+    <text text="{t.settings}" x="82" y="44" width="600" height="54" size="40" bold="true" color="$text"/>
+    <panel x="-82" y="46" anchor="top-right" width="260" height="50" radius="25" background="$glass">
+      <text text="{user.name}" align="center" anchor="center" width="220" height="30" size="22" fit="true" color="$text"/>
+    </panel>
+
+    <list id="settings_cats" bind="settings.cats" x="98" y="166" width="348" height="628"
+          item_height="62" spacing="6" glow="false" on_select="cat:{id}">
+      <use template="side_item"/>
+    </list>
+
+    <list id="settings_rows" bind="settings.rows" x="494" y="150" width="864" height="660"
+          item_height="76" spacing="12" glow="false" action="{cmd}">
+      <use template="setting_row"/>
+    </list>
+
+  </screen>
+</interface>
+

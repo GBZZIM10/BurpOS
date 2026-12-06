@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface name="BurpOS Library" version="2.0">
+  <include src="components.xml"/>
+  <screen id="library" background="$bg_top" gradient_to="$bg_bottom">
+
+    <image src="{@library.items.art}" width="100%" height="100%" dim="0.7" opacity="0.45"/>
+
+    <text text="{t.library}" x="82" y="44" width="500" height="54" size="40" bold="true" color="$text"/>
+    <text text="{library.count}" x="-82" y="52" anchor="top-right" width="200" height="30" size="22" align="right" color="$muted"/>
+
+    <navigation id="library_tabs" tabs="true" x="82" y="116" width="1276" height="48" spacing="10">
+      <use template="tab_button" id="t_all"       text="{t.tab_all}"       on_select="tab:all"/>
+      <use template="tab_button" id="t_games"     text="{t.tab_games}"     on_select="tab:games"/>
+      <use template="tab_button" id="t_apps"      text="{t.tab_apps}"      on_select="tab:apps"/>
+      <use template="tab_button" id="t_media"     text="{t.tab_media}"     on_select="tab:media"/>
+      <use template="tab_button" id="t_downloads" text="{t.tab_downloads}" on_select="tab:downloads"/>
+      <use template="tab_button" id="t_recent"    text="{t.tab_recent}"    on_select="tab:recent"/>
+      <use template="tab_button" id="t_fav"       text="{t.tab_favorites}" on_select="tab:favorites"/>
+    </navigation>
+
+    <grid id="library_grid" bind="library.items" x="82" y="196" width="1290" height="610"
+          columns="5" item_width="232" item_height="282" spacing="22"
+          action="{cmd}" options="{opt}" focus_scale="1.0">
+      <use template="card"/>
+    </grid>
+
+    <text text="{t.empty}" show_if="library.empty" anchor="center" width="100%" height="50" align="center" size="28" color="$muted"/>
+  </screen>
+</interface>
+

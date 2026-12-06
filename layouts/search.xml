@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface name="BurpOS Search" version="2.0">
+  <include src="components.xml"/>
+  <screen id="search" background="$bg_top" gradient_to="$bg_bottom">
+
+    <text text="{t.search}" x="82" y="44" width="500" height="54" size="40" bold="true" color="$text"/>
+    <text text="{q}" x="82" y="112" width="900" height="44" size="30" fit="true" color="$accent"/>
+    <use template="action_button" id="search_btn" text="{t.search_again}" action="kb" x="-82" y="104"
+         anchor="top-right" width="240"/>
+
+    <grid id="search_grid" bind="search.items" x="82" y="190" width="1290" height="620"
+          columns="5" item_width="232" item_height="282" spacing="22" action="{cmd}">
+      <use template="card"/>
+    </grid>
+
+    <text text="{t.empty}" show_if="search.empty" anchor="center" width="100%" height="50" align="center" size="28" color="$muted"/>
+  </screen>
+</interface>

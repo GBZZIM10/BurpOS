@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface name="BurpOS Browser" version="2.0">
+  <include src="components.xml"/>
+  <screen id="browser" background="$bg_top" gradient_to="$bg_bottom">
+
+    <text text="{t.browser}" x="82" y="44" width="600" height="54" size="40" bold="true" color="$text"/>
+
+    <!-- Barra de endereco (abre o teclado virtual) -->
+    <use template="action_button" id="addr_btn" text="{t.address}" action="kb" x="82" y="124"
+         width="760" height="62" radius="31" size="23"/>
+
+    <navigation id="browser_tabs" tabs="true" x="82" y="214" width="900" height="48" spacing="10">
+      <use template="tab_button" id="b_bookmarks" text="{t.tab_bookmarks}" on_select="tab:bookmarks"/>
+      <use template="tab_button" id="b_history"   text="{t.tab_recent}"    on_select="tab:history"/>
+    </navigation>
+
+    <grid id="browser_grid" bind="browser.items" x="82" y="290" width="1290" height="450"
+          columns="5" item_width="232" item_height="200" spacing="22" action="{cmd}" focus_scale="1.0">
+      <use template="card"/>
+    </grid>
+
+    <text text="{t.empty}" show_if="browser.empty" anchor="center" width="100%" height="50" align="center" size="28" color="$muted"/>
+    <text text="{t.browser_exit}" anchor="bottom-center" y="-72" width="94%" height="30" align="center" size="19" fit="true" color="$accent"/>
+  </screen>
+</interface>

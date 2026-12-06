@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface name="BTStore" version="2.0">
+  <include src="components.xml"/>
+  <screen id="store" background="$bg_top" gradient_to="$bg_bottom">
+
+    <image src="{@store.items.art}" width="100%" height="100%" dim="0.6" opacity="0.6"/>
+    <panel width="100%" height="48%" anchor="bottom-left" background="#00000000" gradient_to="$scrim"/>
+
+    <text text="BTStore" x="82" y="44" width="500" height="54" size="40" bold="true" color="$text"/>
+
+    <navigation id="store_tabs" tabs="true" x="82" y="116" width="900" height="48" spacing="10">
+      <use template="tab_button" id="s_all"     text="{t.tab_all}"     on_select="tab:all"/>
+      <use template="tab_button" id="s_games"   text="{t.tab_games}"   on_select="tab:games"/>
+      <use template="tab_button" id="s_apps"    text="{t.tab_apps}"    on_select="tab:apps"/>
+      <use template="tab_button" id="s_updates" text="{t.tab_updates}" on_select="tab:updates"/>
+    </navigation>
+
+    <carousel id="store_row" bind="store.items" x="0" y="190" width="100%" height="300"
+              scroll_anchor="0.3" item_width="226" item_height="276" spacing="26"
+              action="{cmd}" options="{opt}" focus_scale="1.1" unselected_opacity="0.8">
+      <use template="card"/>
+    </carousel>
+
+    <!-- Detalhes do item selecionado -->
+    <text text="{@store.items.title}" x="82" y="-250" anchor="bottom-left" width="900" height="64" size="52" bold="true" fit="true" color="$text" text_shadow="true"/>
+    <text text="{@store.items.subtitle}" x="82" y="-206" anchor="bottom-left" width="900" height="30" size="21" color="$muted"/>
+    <text text="{@store.items.desc}" x="82" y="-160" anchor="bottom-left" width="760" height="30" size="22" fit="true" color="$text"/>
+    <text text="{@store.items.status}" x="82" y="-110" anchor="bottom-left" width="500" height="34" size="25" bold="true" color="$accent"/>
+
+    <text text="{t.empty}" show_if="store.empty" anchor="center" width="100%" height="50" align="center" size="28" color="$muted"/>
+  </screen>
+</interface>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface name="BurpOS Profile" version="1.0">
+ <screen id="profile" background="$bg_top" gradient_to="$bg_bottom">
+  <text text="PROFILE" x="82" y="48" size="42" bold="true" color="$text"/>
+  <panel x="82" y="140" width="1276" height="570" radius="24" background="$panel"/>
+  <text text="{user.name}" x="128" y="190" size="34" bold="true" color="$text"/>
+  <text text="Manage your local BurpOS profile" x="128" y="246" size="20" color="$muted"/>
+  <navigation id="profile_actions" x="128" y="340" width="1100" height="64" spacing="18">
+   <button id="rename" text="Rename profile" width="230" height="58" action="profile:rename"/>
+   <button id="avatar" text="Change avatar" width="230" height="58" action="profile:avatar"/>
+   <button id="switch" text="Switch profile" width="230" height="58" action="profiles"/>
+  </navigation>
+ </screen>
+</interface>

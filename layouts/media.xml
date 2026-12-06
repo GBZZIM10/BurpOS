@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Hub de Midia: layout, cards e cores proprios. Nunca mostra jogos/apps. -->
+<interface name="BurpOS Media" version="2.0">
+  <include src="components.xml"/>
+  <screen id="media" background="$bg_media_top" gradient_to="$bg_media_bottom">
+
+    <image src="{@media.items.art}" width="100%" height="100%" dim="0.75" opacity="0.4"/>
+
+    <text text="{t.media}" x="82" y="44" width="500" height="54" size="40" bold="true" color="$accent_media"/>
+
+    <navigation id="media_tabs" tabs="true" x="82" y="116" width="1276" height="48" spacing="10">
+      <use template="tab_button" id="m_music"       text="{t.tab_music}"       on_select="tab:music"       focus_background="$accent_media_dark"/>
+      <use template="tab_button" id="m_video"       text="{t.tab_video}"       on_select="tab:video"       focus_background="$accent_media_dark"/>
+      <use template="tab_button" id="m_streaming"   text="{t.tab_streaming}"   on_select="tab:streaming"   focus_background="$accent_media_dark"/>
+      <use template="tab_button" id="m_gallery"     text="{t.tab_gallery}"     on_select="tab:gallery"     focus_background="$accent_media_dark"/>
+      <use template="tab_button" id="m_screenshots" text="{t.tab_screenshots}" on_select="tab:screenshots" focus_background="$accent_media_dark"/>
+      <use template="tab_button" id="m_recordings"  text="{t.tab_recordings}"  on_select="tab:recordings"  focus_background="$accent_media_dark"/>
+    </navigation>
+
+    <grid id="media_grid" bind="media.items" x="82" y="200" width="1290" height="600"
+          columns="4" item_width="300" item_height="250" spacing="24"
+          action="{cmd}" focus_color="$accent_media" focus_scale="1.0">
+      <use template="media_card"/>
+    </grid>
+
+    <text text="{t.empty}" show_if="media.empty" anchor="center" width="100%" height="50" align="center" size="28" color="$muted"/>
+
+    <!-- Visualizador de imagens (aberto por C++ ao definir a variavel "viewer") -->
+    <panel show_if="viewer" width="100%" height="100%" background="#000000E6">
+      <image src="{viewer}" x="60" y="40" width="1320" height="780" cover="false"/>
+      <text text="{t.back}" anchor="bottom-center" y="-30" width="100%" height="30" align="center" size="20" color="$muted"/>
+    </panel>
+  </screen>
+</interface>

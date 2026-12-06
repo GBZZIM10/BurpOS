@@ -1,0 +1,41 @@
+{
+  // Esconde do Explorer/busca o que so atrapalha quem programa e compila no MSYS2
+  "files.exclude": {
+    "build": true,
+    "**/CMakeFiles": true,
+    "**/*.obj": true,
+    "**/*.o": true,
+    "**/.ninja_*": true,
+    "**/build.ninja": true,
+    "**/CMakeCache.txt": true,
+    "**/cmake_install.cmake": true,
+    "**/CMakeFiles/**": true,
+    "omp_test.c": true,
+    "src/interface/rendering/opengl": true,
+    "src/interface/rendering/shaders.*": true,
+    "assets/shaders": true,
+    "**/.git": true,
+    "**/.DS_Store": true
+  },
+  "search.exclude": {
+    "build": true,
+    "**/*.obj": true,
+    "**/compile_commands.json": true
+  },
+  "files.watcherExclude": {
+    "**/build/**": true,
+    "**/CMakeFiles/**": true
+  },
+  "files.eol": "\n",
+  "files.associations": {
+    "*.hpp": "cpp",
+    "*.xml": "xml"
+  },
+  "cmake.buildDirectory": "${workspaceFolder}/build",
+  "cmake.generator": "Ninja",
+  "cmake.configureOnOpen": true,
+  "cmake.copyCompileCommands": "${workspaceFolder}/compile_commands.json",
+  "C_Cpp.default.compileCommands": "${workspaceFolder}/build/compile_commands.json",
+  "C_Cpp.default.cppStandard": "c++20",
+  "C_Cpp.errorSquiggles": "enabled"
+}

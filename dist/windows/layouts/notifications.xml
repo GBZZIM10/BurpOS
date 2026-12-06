@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface name="BurpOS Notifications" version="2.0">
+  <include src="components.xml"/>
+  <screen id="notifications" background="$bg_top" gradient_to="$bg_bottom">
+
+    <text text="{t.notifications}" x="82" y="44" width="700" height="54" size="40" bold="true" color="$text"/>
+    <use template="action_button" id="clear_btn" text="{t.clear}" action="clear" x="-82" y="40"
+         anchor="top-right" width="220"/>
+
+    <list id="notes_list" bind="notes.items" x="82" y="140" width="1276" height="680"
+          item_height="86" spacing="12">
+      <use template="note_row"/>
+    </list>
+
+    <text text="{t.empty}" show_if="notes.empty" anchor="center" width="100%" height="50" align="center" size="28" color="$muted"/>
+  </screen>
+</interface>

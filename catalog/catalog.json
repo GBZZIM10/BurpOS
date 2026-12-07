@@ -1,0 +1,15 @@
+﻿{
+  "apps": [
+    {
+      "id": "burpbrowser",
+      "name": "BurpBrowser",
+      "description": "Navegador nativo do BurpOS.",
+      "version": "1.0.0",
+      "category": "app",
+      "url": "https://github.com/GBZZIM10/BurpOS/releases/download/apps-v1.0.0/burpbrowser-freebsd-x64.zip",
+      "sha256": "COLOQUE_AQUI_O_SHA256_REAL_DO_ARQUIVO",
+      "cover_url": "https://raw.githubusercontent.com/GBZZIM10/BurpOS/main/catalog/images/burpbrowser.png",
+      "size": 52428800
+    }
+  ]
+}
